@@ -1,0 +1,25 @@
+name: MATLAB figures
+on:
+  workflow_dispatch:
+  push:
+    paths: ['plots.m', 'results/**', '.github/workflows/figures.yml']
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2025b
+      - uses: matlab-actions/run-command@v3
+        with:
+          command: plots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figures
+          path: figures/

@@ -1,0 +1,5 @@
+dataset,model,folds,points,windows,positive,hit1,hit3,hit5
+defects4j,350M,9,152064,1890,1339,128,151,177
+defects4j,6B,10,166436,2100,1447,214,320,464
+defects4j,16B,10,164098,2100,1431,308,430,560
+bugsinpy,16B,10,59854,2250,641,51,59,75
